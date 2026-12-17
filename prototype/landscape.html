@@ -625,8 +625,8 @@ function fly(from,to,cb){if(!from||!to||matchMedia('(prefers-reduced-motion:redu
 const tg=to.querySelector('.mini')||to,a=from.getBoundingClientRect(),b=tg.getBoundingClientRect(),f=from.cloneNode(true);f.classList.add('fly2');f.classList.remove('pop');
 Object.assign(f.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});document.body.appendChild(f);from.style.visibility='hidden';
 const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2),dist=Math.hypot(dx,dy)||1,sc=b.width/a.width;
-const cx=dx*.3,cy=dy*.3-Math.min(320,dist*.75+100),D=Math.min(620,360+dist*.4),t0=performance.now(),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-const step=now=>{const t=Math.min(1,(now-t0)/D),e=ease(t),u=1-e,x=2*u*e*cx+e*e*dx,y=2*u*e*cy+e*e*dy,k=1+(sc-1)*e+Math.sin(Math.PI*e)*.18;
+const cx=dx*.3,cy=dy*.3-Math.min(320,dist*.75+100),D=Math.min(620,360+dist*.4),t0=performance.now()+250,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const tn=f.querySelector('.t');if(tn){tn.style.transition='opacity .25s';requestAnimationFrame(()=>{tn.style.opacity='0'})}const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/D)),e=ease(t),u=1-e,x=2*u*e*cx+e*e*dx,y=2*u*e*cy+e*e*dy,k=1+(sc-1)*e+Math.sin(Math.PI*e)*.18;
 f.style.transform=`translate(${x}px,${y}px) scale(${k}) rotate(${Math.sin(Math.PI*e)*-14}deg)`;if(t<1){requestAnimationFrame(step);return}f.remove();window._flying--;cb()};window._flying=(window._flying||0)+1;requestAnimationFrame(step)}
 function burst(r,n=14){const cx=r.left+r.width/2,cy=r.top+r.height/2;for(let k=0;k<n;k++){const a=Math.PI*2*k/n+Math.random()*.4,dd=18+Math.random()*26,sz=7+Math.random()*9,d=fx('spk',cx,cy,sz,sz);
 d.animate([{transform:'translate(-50%,-50%) scale(0)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dd*.6}px),calc(-50% + ${Math.sin(a)*dd*.6}px)) scale(1.1) rotate(70deg)`,opacity:1,offset:.4},{transform:`translate(calc(-50% + ${Math.cos(a)*dd}px),calc(-50% + ${Math.sin(a)*dd}px)) scale(0) rotate(150deg)`,opacity:0}],{duration:380+Math.random()*220,easing:'cubic-bezier(.1,.9,.3,1)'}).onfinish=()=>d.remove()}}
