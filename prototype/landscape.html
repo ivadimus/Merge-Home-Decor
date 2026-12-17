@@ -280,7 +280,8 @@ body:has(.rv) #em{z-index:100}
 .rv .rv-sub{top:116px!important}
 .pbar{top:40px!important}
 .em span{padding:0 20px 0 30px!important;text-align:center!important;min-width:76px}
-@media (max-height:520px){.pbar{transform:translateX(-50%) scale(.72);transform-origin:50% 0;top:6px!important}.pbar .pg{width:64px}.pbar .pg.big{width:80px}.sndmain{top:8px!important;bottom:auto!important;right:8px!important;left:auto!important}.navb{top:auto!important;bottom:4px!important;width:clamp(110px,15vw,160px)}}
+@media (max-height:520px){.pbar{top:6px!important}.pbar .pg{width:64px}.pbar .pg.big{width:80px}.sndmain{top:8px!important;bottom:auto!important;right:8px!important;left:auto!important}.navb{top:auto!important;bottom:4px!important;width:clamp(110px,15vw,160px)}}
+.pbar{transform:translateX(-50%) scale(var(--bs,1))!important;transform-origin:50% 0}
 </style>
 </head>
 <body>
@@ -808,5 +809,6 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#em
 /* TEST HOOK: click the progress-bar gift to replay the scene-end reward */
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.pbar .pg.big');if(t&&!document.querySelector('.gr-box'))giftReveal(99,true)});
 </script>
+<script>(function(){const f=()=>document.documentElement.style.setProperty('--bs',Math.max(.5,Math.min(1,innerWidth/1000,innerHeight/560)).toFixed(3));f();addEventListener('resize',f)})();</script>
 </body>
 </html>
