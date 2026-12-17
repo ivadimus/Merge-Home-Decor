@@ -369,9 +369,9 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.items||!ITEMS.every(i=>S.items[i.id]))S=fresh();
 if(S&&S.items)ITEMS.forEach(i=>{const st=S.items[i.id];if(!st||st.done)return;const bad=st.b.some(x=>x&&!i.need[x.c])||Object.keys(i.need).some(c=>!(c in (st.got||{})))||Object.keys(st.got||{}).some(c=>!(c in i.need));if(bad){st.b=genBoard(i);st.got={};for(const c in i.need)st.got[c]=0}});
 if(S&&S.items&&!S.rstLamp5){S.rstLamp5=1;const L=ITEMS.find(i=>i.id==='lamp');const g={};for(const c in L.need)g[c]=0;S.items.lamp={done:false,b:genBoard(L),got:g};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-if(S&&S.items&&!S.rstTestLast3){S.rstTestLast3=1;for(const I of ITEMS){if(I.id==='buffet'){const g={};for(const c in I.need)g[c]=0;S.items[I.id]={done:false,b:genBoard(I),got:g}}else{S.items[I.id]={done:true,b:genBoard(I),got:Object.fromEntries(Object.keys(I.need).map(c=>[c,I.need[c][1]]))}}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 if(S&&S.items&&!S.rstBuf2){S.rstBuf2=1;const B=ITEMS.find(i=>i.n==='Buffet');if(B){const g={};for(const c in B.need)g[c]=0;S.items[B.id]={done:false,b:genBoard(B),got:g};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
 if(S&&S.items&&!S.rstCurt1){S.rstCurt1=1;const C=ITEMS.find(i=>i.id==='curt');const g={};for(const c in C.need)g[c]=0;S.items.curt={done:false,b:genBoard(C),got:g};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(S&&S.items&&!S.rstTestLast4){S.rstTestLast4=1;for(const I of ITEMS){if(I.id==='buffet'){const g={};for(const c in I.need)g[c]=0;S.items[I.id]={done:false,b:genBoard(I),got:g}}else{S.items[I.id]={done:true,b:genBoard(I),got:Object.fromEntries(Object.keys(I.need).map(c=>[c,I.need[c][1]]))}}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let cur=null,mode='room',cam=null,camView=null;
 const app=document.getElementById('app');
