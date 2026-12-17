@@ -280,6 +280,7 @@ body:has(.rv) #em{z-index:100}
 .rv .rv-sub{top:116px!important}
 .pbar{top:40px!important}
 .em span{padding:0 20px 0 30px!important;text-align:center!important;min-width:76px}
+@media (max-height:520px){.pbar{transform:translateX(-50%) scale(.72);transform-origin:50% 0;top:6px!important}.pbar .pg{width:64px}.pbar .pg.big{width:80px}.sndmain{top:8px!important;bottom:auto!important;right:8px!important;left:auto!important}.navb{top:auto!important;bottom:4px!important;width:clamp(110px,15vw,160px)}}
 </style>
 </head>
 <body>
@@ -589,7 +590,7 @@ function pieceHTML(x,it){return `<div class="piece ${CH[x.c].cls}" data-c="${x.c
 function popAt(i){const el=document.querySelector(`.cell[data-i="${i}"] .piece`);if(el)el.classList.add('pop')}
 function openBox(it,st,i){if(S.energy<1){rvEnergy();return}S.energy--;if(S.energy===CAP-1)S.last=Date.now();delete st.b[i].box;save();beep(620,.06,'triangle');render();popAt(i);info(it,st.b[i])}
 function checkFly(it,st,i){const x=st.b[i];if(!x||x.box)return;const need=it.need[x.c];if(!need||x.t!==need[0]||(st.got[x.c]||0)>=need[1])return;
-const lastOne=Object.entries(it.need).every(([c,[t,n]])=>(c===x.c?(st.got[c]||0)+1:(st.got[c]||0))>=n);if((st.got[x.c]||0)+1>=need[1]&&!x._w){x._w=1;setTimeout(()=>checkFly(it,st,i),500);return}
+const lastOne=Object.entries(it.need).every(([c,[t,n]])=>(c===x.c?(st.got[c]||0)+1:(st.got[c]||0))>=n);if((st.got[x.c]||0)+1>=need[1]&&!x._w){x._w=1;window._hold=(window._hold||0)+1;setTimeout(()=>{window._hold--;checkFly(it,st,i)},500);return}
 const from=document.querySelector(`.cell[data-i="${i}"] .piece`),to=document.getElementById('r-'+x.c);
 const pPrev=progress(it.id);st.b[i]=null;st.got[x.c]=(st.got[x.c]||0)+1;save();playFly();
 fly(from,to,()=>{Object.entries(it.need).every(([c,[t,n]])=>(st.got[c]||0)>=n)?playFinal():beep(880+x.t*60,.12,'triangle');render();artBump(it,pPrev);const r=document.getElementById('r-'+x.c);if(r){r.classList.add('hit','rbump');setTimeout(()=>r.classList.remove('hit'),450);const mi=r.querySelector('.mini');burst((mi||r).getBoundingClientRect());const rc=document.querySelector('.rec2');if(rc){rc.classList.remove('cbump');void rc.offsetWidth;rc.classList.add('cbump')}}if(isDone(it,st))setTimeout(()=>finish(it,st),500)})}
@@ -607,7 +608,7 @@ f.style.transform=`translate(${x}px,${y}px) scale(${k}) rotate(${Math.sin(Math.P
 function burst(r,n=14){const cx=r.left+r.width/2,cy=r.top+r.height/2;for(let k=0;k<n;k++){const a=Math.PI*2*k/n+Math.random()*.4,dd=18+Math.random()*26,sz=7+Math.random()*9,d=fx('spk',cx,cy,sz,sz);
 d.animate([{transform:'translate(-50%,-50%) scale(0)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dd*.6}px),calc(-50% + ${Math.sin(a)*dd*.6}px)) scale(1.1) rotate(70deg)`,opacity:1,offset:.4},{transform:`translate(calc(-50% + ${Math.cos(a)*dd}px),calc(-50% + ${Math.sin(a)*dd}px)) scale(0) rotate(150deg)`,opacity:0}],{duration:380+Math.random()*220,easing:'cubic-bezier(.1,.9,.3,1)'}).onfinish=()=>d.remove()}}
 function bindDrag(it,st){const bd=document.getElementById('board');let drag=null;
-bd.onpointerdown=e=>{const bx=e.target.closest('.wrap');if(bx){openBox(it,st,+bx.parentElement.dataset.i);return}
+bd.onpointerdown=e=>{if(window._hold>0)return;const bx=e.target.closest('.wrap');if(bx){openBox(it,st,+bx.parentElement.dataset.i);return}
 const p=e.target.closest('.piece');if(!p)return;const i=+p.parentElement.dataset.i;
 info(it,st.b[i]);drag={i,el:p,g:null,x:e.clientX,y:e.clientY};bd.setPointerCapture(e.pointerId)};
 bd.onpointermove=e=>{if(!drag)return;if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>12){drag.g=drag.el.cloneNode(true);drag.g.classList.add('ghostdrag');document.body.appendChild(drag.g);drag.el.style.opacity=.3}
