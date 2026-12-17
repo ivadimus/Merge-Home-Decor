@@ -283,10 +283,10 @@ body:has(.rv) #em{z-index:100}
 @media (max-height:520px){.pbar{top:6px!important}.pbar .pg{width:64px}.pbar .pg.big{width:80px}.sndmain{top:8px!important;bottom:auto!important;right:8px!important;left:auto!important}.navb{top:auto!important;bottom:4px!important;width:clamp(110px,15vw,160px)}}
 .pbar{transform:translateX(-50%) scale(var(--bs,1))!important;transform-origin:50% 0}
 /* Anchored HUD: all controls sit at fixed distances from the viewport edges */
-:root{--m:24px}
-@media (max-height:520px){:root{--m:12px}}
+:root{--m:24px;--pt:10px}
+@media (max-height:520px){:root{--m:12px;--pt:4px}}
 .em{top:var(--m)!important;left:var(--m)!important}
-.pbar{position:fixed!important;top:var(--m)!important}
+.pbar{position:fixed!important;top:var(--pt,10px)!important}
 .backbtn{top:var(--m)!important;right:max(var(--m),env(safe-area-inset-right))!important}
 .sndmain{position:fixed!important;top:calc(var(--m) + 64px)!important;right:max(var(--m),env(safe-area-inset-right))!important;left:auto!important;bottom:auto!important}
 .navb{position:fixed!important;top:auto!important;bottom:var(--m)!important}
