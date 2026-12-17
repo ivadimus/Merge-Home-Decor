@@ -660,7 +660,7 @@ function finish(it,st){document.querySelectorAll('.art2 [data-fade]').forEach(e=
 const zdone=zoneDone(it.z),nz=it.z+1;
 const pr0=((document.querySelector('.art2 svg image'))||document.querySelector('.art2 svg')||{getBoundingClientRect:()=>({left:innerWidth/2-30,top:innerHeight/2-30,width:60,height:60})}).getBoundingClientRect();
 const ovx=document.getElementById('ov');if(ovx)ovx.style.visibility='hidden';
-const fx=document.createElement('div');fx.className='ov';fx.id='fxbg';fx.style.zIndex='85';document.body.appendChild(fx);
+const fx=document.createElement('div');fx.className='ov';fx.id='fxbg';fx.style.zIndex='85';fx.style.animation='none';fx.style.backdropFilter='none';fx.style.webkitBackdropFilter='none';fx.style.willChange='opacity';document.body.appendChild(fx);
 flyToCentre(it,pr0,(c,held)=>{room(()=>{});
 const go=()=>{if(held)held.remove();placeFly(it,c);if(zdone&&nz>=ZONES.length){setTimeout(()=>sceneSparkle(()=>giftReveal(it.z,true)),2000)}};
 const fb=document.getElementById('fxbg');
