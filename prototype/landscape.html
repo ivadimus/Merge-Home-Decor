@@ -303,6 +303,7 @@ body:has(.rv) #em{z-index:100}
 .art2 .mleft{display:inline-block!important;width:auto!important;max-width:max-content!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:50!important;position:absolute!important;background:#fffdf9!important;opacity:1!important;border-radius:99px;padding:4px 14px!important;line-height:1.2!important;box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.08);font-family:'Poetsen One',sans-serif;color:#3d342d;white-space:nowrap}
 .ri2 .trk span{text-shadow:0 2px 0 rgba(0,0,0,.4)!important}
 .sndbtn{top:auto!important;bottom:var(--m)!important;left:var(--m)!important;right:auto!important}
+.art2 svg{top:50%!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translate(-50%,-50%)!important}
 </style>
 </style>
 </head>
@@ -426,7 +427,7 @@ if(big)return `<image class="artimg" href="${src}" width="${w}" height="${h}" st
 return `<g><image href="${src}" width="${w}" height="${h}" style="filter:grayscale(1) brightness(1.15)" opacity="${big?.35:0}"/>
 <clipPath id="cp${uid}"><rect x="0" y="${h*(1-fill)}" width="${w}" height="${h*fill+1}"/></clipPath>
 <image href="${src}" width="${w}" height="${h}" clip-path="url(#cp${uid})"/></g>`}
-const vb=it=>{const [,,w,h]=it.bx,b=ABB[it.id]||[0,0,1,1],x0=b[0]*w,y0=b[1]*h,bw=(b[2]-b[0])*w,bh=(b[3]-b[1])*h,k=Math.max(bw/.8/4,bh/.8/3),W=4*k,H=3*k,cx=x0+bw/2,cy=y0+bh/2;return `${cx-W/2} ${cy-H/2} ${W} ${H}`};
+const vb=it=>{const [,,w,h]=it.bx,b=ABB[it.id]||[0,0,1,1],x0=b[0]*w,y0=b[1]*h,bw=(b[2]-b[0])*w,bh=(b[3]-b[1])*h,k=Math.max(bw/.9/4,bh/.9/3),W=4*k,H=3*k,cx=x0+bw/2,cy=y0+bh/2;return `${cx-W/2} ${cy-H/2} ${W} ${H}`};
 const ABB={"carpet": [0.0, 0.0, 1.0, 1.0], "shelf": [0.0, 0.0, 1.0, 1.0], "lamp": [0.0, 0.0, 1.0, 1.0], "curt": [0.0, 0.0, 1.0, 1.0], "record": [0.0, 0.0, 1.0, 1.0], "plant": [0.0, 0.0, 1.0, 1.0], "sofa": [0.0, 0.0, 1.0, 1.0], "table": [0.0, 0.0, 1.0, 1.0], "tvcab": [0.0, 0.0, 1.0, 1.0], "tv": [0.0, 0.0, 1.0, 1.0], "buffet": [0.0, 0.0, 1.0, 1.0], "clock": [0.0, 0.0, 1.0, 1.0]};
 const PLATE_T={record:'translate(0 -34) translate(80 83.5) scale(.62) translate(-80 -83.5)',lamp:'translate(55 260) scale(1.25) translate(-114 -205)'};
 const FADE={lamp:1};const FADEDEF='<defs><linearGradient id="lampGradF" x1="0" y1="0" x2="0" y2="1"><stop offset=".44" stop-color="#fff"/><stop offset=".54" stop-color="#000"/></linearGradient><mask id="lampFadeM" maskContentUnits="objectBoundingBox"><rect x="0" y="0" width="1" height="1" fill="url(#lampGradF)"/></mask></defs>';const plateG=(it,m)=>{if(!PLATE_T[it.id])return m;const fd=FADE[it.id]&&!((S.items[it.id]||{}).done);return `<g transform="${PLATE_T[it.id]}"${fd?' data-fade="1" mask="url(#lampFadeM)"':''}>${fd?FADEDEF:''}${m}</g>`};
