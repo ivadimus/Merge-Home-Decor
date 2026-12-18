@@ -353,7 +353,7 @@ const ITEMS=[
 {id:'lamp',n:'Floor lamp',z:0,o:10,bx:[-20,190,223,410],x:110,y:409,need:{lit:[3,2],met:[3,1],glue:[3,1],fab:[3,1]}},
 {id:'curt',n:'Curtains',z:1,o:1,bx:[253,36,407,392],x:329,y:163,need:{fab:[4,1],met:[3,1],glue:[3,1],wood:[3,1]}},
 {id:'record',n:'Record player',z:1,o:2,bx:[705,330,160,167],x:797,y:397,need:{wood:[4,1],electronics:[3,1],plastic:[3,1],glue:[3,1]}},
-{id:'plant',n:'Plant',z:1,o:4,bx:[518,268,72,90],x:550,y:313,need:{plant:[3,1],clay:[4,1]}},
+{id:'plant',n:'Plant',z:1,o:4,bx:[518,268,72,90],x:550,y:313,need:{met:[3,1],plastic:[3,1],glue:[3,1],wood:[3,1]}},
 {id:'sofa',n:'Sofa',z:2,o:3,bx:[280,364,455,234],x:494,y:455,need:{wood:[3,2],fab:[4,2],filling:[3,2],glue:[3,1]}},
 {id:'table',n:'Coffee Table',z:2,o:5,bx:[524,453,328,216],x:714,y:546,need:{wood:[4,1],met:[3,1],glue:[3,1],fab:[3,1]}},
 {id:'tvcab',n:'TV cabinet',z:2,o:6,bx:[861,360,331,200],x:1084,y:491,need:{wood:[4,2],met:[3,1],glue:[3,1]}},
@@ -388,7 +388,7 @@ if(!b.some(x=>x&&!x.box)){const i=b.findIndex(x=>x);delete b[i].box}return b}
 function fresh(){const s={energy:130,coins:0,last:Date.now(),rvDay:today(),rv:0,items:{}};
 for(const it of ITEMS){const got={};for(const c in it.need)got[c]=0;s.items[it.id]={done:false,b:genBoard(it),got}}return s}
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.items||!ITEMS.filter(i=>!i.rm).every(i=>S.items[i.id]))S=fresh();ITEMS.filter(i=>i.rm).forEach(i=>{if(!S.items[i.id]){const got={};for(const c in i.need)got[c]=0;S.items[i.id]={done:false,b:genBoard(i),got}}});
+if(!S||!S.items||!ITEMS.filter(i=>!i.rm).every(i=>S.items[i.id]))S=fresh();ITEMS.filter(i=>i.rm).forEach(i=>{const o=S.items[i.id];if(o&&!o.done&&Object.keys(i.need).join()!==Object.keys(o.got||{}).join())delete S.items[i.id];if(!S.items[i.id]){const got={};for(const c in i.need)got[c]=0;S.items[i.id]={done:false,b:genBoard(i),got}}});
 if(S&&S.items)ITEMS.forEach(i=>{const st=S.items[i.id];if(!st||st.done)return;const bad=st.b.some(x=>x&&!i.need[x.c])||Object.keys(i.need).some(c=>!(c in (st.got||{})))||Object.keys(st.got||{}).some(c=>!(c in i.need));if(bad){st.b=genBoard(i);st.got={};for(const c in i.need)st.got[c]=0}});
 if(S&&S.items&&!S.rstLamp5){S.rstLamp5=1;const L=ITEMS.find(i=>i.id==='lamp');const g={};for(const c in L.need)g[c]=0;S.items.lamp={done:false,b:genBoard(L),got:g};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 if(S&&S.items&&!S.rstBuf2){S.rstBuf2=1;const B=ITEMS.find(i=>i.n==='Buffet');if(B){const g={};for(const c in B.need)g[c]=0;S.items[B.id]={done:false,b:genBoard(B),got:g};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
