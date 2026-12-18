@@ -619,8 +619,8 @@ document.getElementById('back').onclick=()=>{playBack();room()};fitStage();
 bindDrag(it,st);tick()}
 
 let viewRoom=0;
-function navHTML(i){if(i===0)return `<button class="navb r" data-go="1" aria-label="Scene 2"><span class="ar">&gt;&gt;</span><span class="lb">Scene 2</span></button>`;return `<button class="navb l" data-go="0" aria-label="Scene 1"><span class="lb">Scene 1</span><span class="ar">&gt;&gt;</span></button>`}
-function showRoomView(i){mode='view';viewRoom=i;app.innerHTML=`<div class="room"><svg id="scene" viewBox="${camVB(-1).join(' ')}" preserveAspectRatio="xMidYMax slice" aria-label="Scene 2 preview"><image href="${ROOM2IMG}" x="0" y="0" width="${IW}" height="${IH}" style="${S.kitchen?'':'filter:grayscale(1)'}"/></svg>${navHTML(i)}</div>`}
+function navHTML(i){const R=`<button class="navb r" data-go="%d" aria-label="%s"><span class="ar">&gt;&gt;</span><span class="lb">%s</span></button>`,L=`<button class="navb l" data-go="%d" aria-label="%s"><span class="lb">%s</span><span class="ar">&gt;&gt;</span></button>`;if(i===0)return R.replace('%d','1').replace('%s','Scene 2').replace('%s','Scene 2');if(i===1)return L.replace('%d','0').replace('%s','Scene 1').replace('%s','Scene 1')+R.replace('%d','2').replace('%s','Scene 3').replace('%s','Scene 3');return L.replace('%d','1').replace('%s','Scene 2').replace('%s','Scene 2')}
+function showRoomView(i){mode='view';viewRoom=i;const img=i===1?ROOM2IMG:ROOM2IMG,gray=i===2||!S.kitchen;app.innerHTML=`<div class="room"><svg id="scene" viewBox="${camVB(-1).join(' ')}" preserveAspectRatio="xMidYMax slice" aria-label="Scene ${i+1} preview"><image href="${img}" x="0" y="0" width="${IW}" height="${IH}" style="${gray?'filter:grayscale(1)':''}"/></svg>${navHTML(i)}</div>`}
 function goRoom(i){const fx=document.getElementById('fxo')||(()=>{const d=document.createElement('div');d.id='fxo';document.body.appendChild(d);return d})();
 fx.classList.add('on');setTimeout(()=>{i===0?room():showRoomView(i);setTimeout(()=>fx.classList.remove('on'),30)},350)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(!b){const had=document.querySelectorAll('.navb.open').length;document.querySelectorAll('.navb.open').forEach(x=>x.classList.remove('open'));if(had)playSlide();return}if(!b.classList.contains('open')){b.classList.add('open');playSlide();return}goRoom(+b.dataset.go)});
@@ -831,7 +831,7 @@ if(t>=1&&hero&&!hero._d){hero._d=1;sfxPlayBuf('coinding',.7)}
 if(now-t1<TOT)requestAnimationFrame(fly);else{
 if(numEl)numEl.textContent=S.coins;
 
-setTimeout(()=>{[bg,glow,box,btn,rays,ttl,hero,spk].forEach(n=>{if(!n)return;n.style.transition='opacity .15s ease';n.style.opacity='0'});setTimeout(()=>[bg,glow,box,btn,rays,ttl,hero,spk].forEach(n=>n&&n.remove()),170);(rays._extra||[]).forEach(e=>e.remove());TR.forEach(o=>o.el.remove());if(final){S=fresh();save();cur=null;camZ=-1;}room()},0);}};
+setTimeout(()=>{[bg,glow,box,btn,rays,ttl,hero,spk].forEach(n=>{if(!n)return;n.style.transition='opacity .15s ease';n.style.opacity='0'});setTimeout(()=>[bg,glow,box,btn,rays,ttl,hero,spk].forEach(n=>n&&n.remove()),170);(rays._extra||[]).forEach(e=>e.remove());TR.forEach(o=>o.el.remove());if(final){save();cur=null;camZ=-1;}room()},0);}};
 requestAnimationFrame(fly);}
 }
 
