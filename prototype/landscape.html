@@ -602,7 +602,7 @@ return `<div class="prog"><div class="pb">${ITEMS.map((it,i)=>`<i class="${S.ite
 function room(after){const ov0=document.getElementById('ov');if(ov0)ov0.remove();mode='room';cur=null;const cz=curZone(),fz=camZ<0?cz:camZ;const zi=ITEMS.filter(i=>i.z===fz),dn=zi.filter(i=>S.items[i.id].done).length;
 const all=ITEMS.every(i=>S.items[i.id].done);
 app.innerHTML=`<div class="room ${uiHidden?'hideui':''}"><button class="sndbtn snd sndmain" aria-label="Music on/off"><img src="${musicOn?SND_ON:SND_OFF}" alt=""></button><svg id="scene" viewBox="${camVB(-1).join(' ')}" preserveAspectRatio="xMidYMax slice" aria-label="Room">${scene(cz)}</svg>
-<div class="hud"><div class="pbar" role="progressbar" aria-label="Room progress" aria-valuemin="0" aria-valuemax="${ITEMS.length}" aria-valuenow="${ITEMS.filter(i=>S.items[i.id].done).length}">${pbarHTML()}</div></div>
+<div class="hud" style="${all?'display:none':''}"><div class="pbar" role="progressbar" aria-label="Room progress" aria-valuemin="0" aria-valuemax="${ITEMS.length}" aria-valuenow="${ITEMS.filter(i=>S.items[i.id].done).length}">${pbarHTML()}</div></div>
 </div>${navHTML(0)}`;if(!document.getElementById("em")){const e=document.createElement("div");e.id="em";e.className="em";e.innerHTML=`<img src="${ENERGY}" alt=""><span id="en">${S.energy}</span><small id="et" hidden></small>`;document.body.appendChild(e)}
 
 app.querySelectorAll('[data-id]').forEach(el=>{if(!el.dataset.id)return;const go=()=>{playPick();const st=S.items[el.dataset.id];if(st.done)return;build(el.dataset.id)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
