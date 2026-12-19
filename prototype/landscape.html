@@ -350,7 +350,7 @@ const TIERART={'wool1':'data:image/webp;base64,UklGRpQ1AABXRUJQVlA4TIg1AAAvf8AfE
 const TS={glue1:1.05,glue2:1.08,met1:1.3,lit1:1.3,wool3:1.1,electronics1:1.1,glass2:1.1};const TP={glue1:[-2.5,-3],fab4:[0,-2.5],glass2:[0,-2.5]};const BP={fab4:[2.5,-1],wood1:[0,0]};const BS={wood1:1.0925};const G=(c,t,bp)=>{const k=c+Math.min(t,4),u=TIERART[k],z=(TS[k]||1)*((bp&&BS[k])||1),o=(32-32*z)/2,q=TP[k]||[0,0],b=(bp&&BP[k])||[0,0],p=[q[0]+b[0],q[1]+b[1]];return u?`<image href="${u}" x="${o+p[0]}" y="${o+p[1]}" width="${32*z}" height="${32*z}"/>`:GLY[c][Math.min(t,4)-1]};
 const ZONES=[{n:'Stage 1'},{n:'Stage 2'},{n:'Stage 3'},{n:'Stage 4'}];
 const ITEMS=[
-{id:'carpet',n:'Carpet',z:0,o:0,bx:[405,555,583,211],x:937,y:604,need:{fab:[3,3],glue:[3,1],wool:[3,1]}},
+{id:'carpet',n:'Carpet',z:0,o:0,bx:[405,527,583,211],x:937,y:576,need:{fab:[3,3],glue:[3,1],wool:[3,1]}},
 {id:'shelf',n:'Shelf',z:0,o:8,bx:[748,182,186,88],x:817,y:238,need:{wood:[3,2],met:[3,1],glue:[3,1]}},
 {id:'lamp',n:'Floor lamp',z:0,o:10,bx:[-22,178,236,426],x:111,y:408,need:{lit:[3,2],met:[3,1],glue:[3,1],fab:[3,1]}},
 {id:'curt',n:'Curtains',z:1,o:1,bx:[254,36,407,392],x:329,y:163,need:{fab:[4,1],met:[3,1],glue:[3,1],wood:[3,1]}},
