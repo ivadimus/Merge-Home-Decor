@@ -13,6 +13,12 @@ const open=async(w=1456,h=672)=>{const p=await b.newPage({viewport:{width:w,heig
 // 1 fresh state + constants
 {const p=await open();const r=await p.evaluate(()=>{const S=__T.S;return{done:Object.values(S.items).filter(x=>x.done).length,energy:S.energy,kitchen:S.kitchen||0,bedroom:S.bedroom||0,CAP:__T.CAP,REGEN:__T.REGEN}});
 ok(r.done===0,'fresh start: 0 items built');ok(!r.kitchen&&!r.bedroom,'fresh start: other rooms locked');ok(r.CAP===30,'energy cap = 30 (got '+r.CAP+')');ok(r.REGEN===120000,'regen = 2 min');ok(p.errs.length===0,'no page errors on load '+p.errs.join('|'));await p.close()}
+// 1b one-time reset: old saved progress is wiped once, later progress is kept
+{const p=await open();await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mergeProtoV2b'));delete s.rstAll2;s.energy=5;s.kitchen=1;Object.values(s.items)[0].done=true;localStorage.setItem('mergeProtoV2b',JSON.stringify(s))});await p.reload();await p.waitForTimeout(1000);
+const r=await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mergeProtoV2b'));return{e:s.energy,k:s.kitchen||0,d:Object.values(s.items).filter(x=>x.done).length}});
+ok(r.e===130&&r.k===0&&r.d===0,'one-time reset wipes old progress '+JSON.stringify(r));
+await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mergeProtoV2b'));s.energy=7;localStorage.setItem('mergeProtoV2b',JSON.stringify(s))});await p.reload();await p.waitForTimeout(800);
+ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('mergeProtoV2b')).energy)===7,'reset runs only once');await p.close()}
 // 2 full rooms render, items inside scene, background resolution
 for(const rm of [0,1,2]){const p=await open();
 const r=await p.evaluate(async rm=>{const T=__T;T.S.kitchen=1;T.S.bedroom=1;T.ITEMS.filter(i=>(i.rm||0)===rm).forEach(i=>T.S.items[i.id].done=true);goRoom(rm);await new Promise(r=>setTimeout(r,1200));

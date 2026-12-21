@@ -419,6 +419,7 @@ if(S&&!S.rstEn3){S.rstEn3=1;S.energy=Math.min(S.energy,20);S.last=Date.now();try
 if(S&&!S.rstBed1){S.rstBed1=1;S.bedroom=1;S.kitchen=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 if(S&&!S.rstKit1){S.rstKit1=1;S.kitchen=0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 if(S&&!S.rstAll1){S=fresh();['rstBed1','rstBuf2','rstCurt1','rstEn3','rstKit1','rstKit2','rstKit3','rstLamp5','rstTestLast5'].forEach(k=>S[k]=1);S.rstAll1=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(S&&!S.rstAll2){S=fresh();S.rstAll1=1;['rstBed1','rstBuf2','rstCurt1','rstEn3','rstKit1','rstKit2','rstKit3','rstLamp5','rstTestLast5'].forEach(k=>S[k]=1);S.rstAll2=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let cur=null,mode='room',cam=null,camView=null;
 const app=document.getElementById('app');
